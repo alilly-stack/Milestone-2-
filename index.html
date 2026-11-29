@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -17,10 +18,15 @@
         <span class="brand-icon" aria-hidden="true">✦</span>
         <span>THE COSMOS</span>
       </a>
-      <nav class="main-nav" aria-label="Main navigation">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span class="menu-icon" aria-hidden="true">☰</span>
+        <span class="menu-label">Menu</span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#discoveries">Discoveries</a>
         <a href="#fun-facts">Space Facts</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -61,22 +67,19 @@
         </div>
         <div class="discovery-grid">
           <article class="discovery-card">
-            <div class="card-number">01</div>
-            <div class="card-icon" aria-hidden="true">◉</div>
+            <div class="card-number">01</div><div class="card-icon" aria-hidden="true">◉</div>
             <h3>The James Webb Space Telescope</h3>
             <p>The James Webb Space Telescope observes the universe in infrared light, helping scientists study the earliest galaxies, forming stars, and atmospheres of distant planets.</p>
             <span class="card-tag">DEEP SPACE OBSERVATION</span>
           </article>
           <article class="discovery-card">
-            <div class="card-number">02</div>
-            <div class="card-icon" aria-hidden="true">◎</div>
+            <div class="card-number">02</div><div class="card-icon" aria-hidden="true">◎</div>
             <h3>Worlds Beyond Our Solar System</h3>
             <p>Thousands of exoplanets have been identified orbiting other stars. Their variety helps researchers understand how planetary systems form and where life might be possible.</p>
             <span class="card-tag">EXOPLANET RESEARCH</span>
           </article>
           <article class="discovery-card">
-            <div class="card-number">03</div>
-            <div class="card-icon" aria-hidden="true">〰</div>
+            <div class="card-number">03</div><div class="card-icon" aria-hidden="true">〰</div>
             <h3>Gravitational Waves</h3>
             <p>Scientists have detected ripples in spacetime created by powerful cosmic events, such as collisions between black holes. This gives us a new way to observe the universe.</p>
             <span class="card-tag">A NEW WAY TO LISTEN</span>
@@ -98,6 +101,56 @@
           <article class="fact-card"><span class="fact-symbol" aria-hidden="true">⌁</span><p class="fact-label">EXTREME WORLDS</p><h3>Neutron Stars</h3><p>A neutron star packs more mass than the Sun into a sphere about the size of a city.</p></article>
           <article class="fact-card"><span class="fact-symbol" aria-hidden="true">✧</span><p class="fact-label">COSMIC SCALE</p><h3>Starlight</h3><p>When we look at distant stars, we are seeing light that began its journey years ago.</p></article>
         </div>
+
+        <div class="interactive-panel">
+          <p class="eyebrow">TRY IT / DOM INTERACTION</p>
+          <h3>Discover another space fact</h3>
+          <p id="random-fact" class="interaction-result" aria-live="polite">Press the button to reveal a random fact about space.</p>
+          <button class="primary-button button-control" id="fact-button" type="button">Show a space fact</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section api-section" id="github-profile">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">BONUS / LIVE API</p>
+          <h2>Explore a GitHub <span>Profile</span></h2>
+          <p class="section-intro">This card loads live public profile information from the GitHub API.</p>
+        </div>
+        <button class="primary-button button-control" id="load-profile" type="button">Load sample profile</button>
+        <div id="profile-result" class="profile-result" aria-live="polite">
+          <p>Choose “Load sample profile” to request live data.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="section-copy">
+          <p class="eyebrow">04 / GET IN TOUCH</p>
+          <h2>Send Us a <span>Message</span></h2>
+          <p>Have a question about astronomy or a discovery to share? Use the form. Required fields are checked before the form can be submitted.</p>
+        </div>
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-field">
+            <label for="contact-name">Your name <span aria-hidden="true">*</span></label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+            <small class="field-error" id="name-error"></small>
+          </div>
+          <div class="form-field">
+            <label for="contact-email">Email address <span aria-hidden="true">*</span></label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+            <small class="field-error" id="email-error"></small>
+          </div>
+          <div class="form-field">
+            <label for="contact-message">Message <span aria-hidden="true">*</span></label>
+            <textarea id="contact-message" name="message" rows="5" required aria-describedby="message-error"></textarea>
+            <small class="field-error" id="message-error"></small>
+          </div>
+          <button class="primary-button button-control" type="submit">Validate message</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite">Fields marked with * are required.</p>
+        </form>
       </div>
     </section>
 
